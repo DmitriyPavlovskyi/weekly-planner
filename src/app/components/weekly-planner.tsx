@@ -94,6 +94,7 @@ const TaskItem: React.FC<TaskItemProps> = ({ task, onDelete, onToggleComplete })
             e.stopPropagation();
             onDelete(task.id);
           }}
+          aria-label="Delete task"
           className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-red-50 rounded"
         >
           <Trash2 className="w-4 h-4 text-red-500" />
@@ -174,6 +175,7 @@ export const WeeklyPlanner: React.FC = () => {
             <div className="flex items-center justify-between">
               <button
                 onClick={() => navigateWeek('prev')}
+                aria-label="Previous week"
                 className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
               >
                 <ChevronLeft className="w-5 h-5" />
@@ -186,6 +188,7 @@ export const WeeklyPlanner: React.FC = () => {
               </div>
               <button
                 onClick={() => navigateWeek('next')}
+                aria-label="Next week"
                 className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
               >
                 <ChevronRight className="w-5 h-5" />

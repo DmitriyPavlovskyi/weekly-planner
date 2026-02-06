@@ -154,6 +154,10 @@ export const CalendarTask: React.FC<CalendarTaskProps> = ({ task, onDelete, onTo
               <span className="ml-1">({task.duration}h)</span>
             )}
           </div>
+
+          <div className="mt-1">
+            <PriorityBadge priority={task.priority} />
+          </div>
         </div>
       </div>
 
@@ -163,6 +167,7 @@ export const CalendarTask: React.FC<CalendarTaskProps> = ({ task, onDelete, onTo
             e.stopPropagation();
             setIsEditing(true);
           }}
+          aria-label="Edit calendar task"
           className="opacity-0 group-hover:opacity-100 transition-opacity p-1 bg-white/20 hover:bg-white/30 rounded"
         >
           <Edit2 className="w-3 h-3" />
@@ -172,6 +177,7 @@ export const CalendarTask: React.FC<CalendarTaskProps> = ({ task, onDelete, onTo
             e.stopPropagation();
             onDelete(task.id);
           }}
+          aria-label="Delete calendar task"
           className="opacity-0 group-hover:opacity-100 transition-opacity p-1 bg-red-500/50 hover:bg-red-500/70 rounded"
         >
           <Trash2 className="w-3 h-3" />

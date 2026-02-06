@@ -22,5 +22,19 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: './vitest.setup.ts',
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'html'],
+      exclude: [
+        'postcss.config.mjs',
+        'eslint.config.mjs',
+        'vite.config.ts',
+        'src/main.tsx',
+        'src/styles/**',
+        'src/app/App.tsx',
+        'src/app/components/ui/**',
+        'src/app/components/figma/**'
+      ],
+    },
   },
 });
